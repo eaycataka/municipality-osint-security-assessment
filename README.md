@@ -1,26 +1,23 @@
 # Passive OSINT & Attack Surface Security Assessment
 
-A passive reconnaissance and external attack surface analysis conducted on a public-sector municipal web infrastructure to identify configuration flaws, end-of-life (EOL) software risks, and compliance vulnerabilities.
+A passive reconnaissance and external attack surface analysis conducted on a public municipality infrastructure to identify configuration flaws, end-of-life (EOL) software risks, and compliance vulnerabilities.
 
-> **Disclaimer:** This assessment was conducted strictly using **passive OSINT methods** without active exploitation, port fuzzing, or disruption of services. All identifying details (target names, IP addresses, and domains) have been redacted/anonymized for public sharing. All findings are documented exclusively for educational and defensive risk analysis purposes.
+> **Disclaimer:** This assessment was conducted strictly using **passive OSINT methods** without active exploitation, port fuzzing, or disruption of services. All findings are documented exclusively for educational and defensive risk analysis purposes.
 
 ---
 
 ## 🎯 Executive Summary
-
-This case study evaluates the external security posture of 7+ target assets (IP addresses and related subdomains) belonging to a municipal government web infrastructure. The objective was to map public digital assets, evaluate supply-chain hosting risks, detect outdated server stacks, and assess exposure to data leaks.
+This case study evaluates the external security posture of 7+ target IP addresses and related subdomains. The objective was to map public digital assets, evaluate supply-chain hosting risks, detect outdated server stacks, and assess exposure to data leaks.
 
 ### ⚠️ Key Findings
-
-- **Critical EOL Engines:** Identified active systems running End-of-Life **PHP 5.6.x** (CVSS 9.8-class RCE risk) and legacy **OpenSSH 7.x / nginx 1.9.x** deployments.
-- **Exposed Management Interfaces:** Discovered unauthenticated administrative panels, sensitive management subdomains, and exposed API bridge endpoints.
-- **Email Infrastructure Risks:** Plain-text SMTP communication lacking TLS encryption and absence of enforced **DMARC policies** (`reject`/`quarantine`), posing domain spoofing risks.
-- **Information Disclosure:** Unprotected administrative documents and personal data indexed via misconfigured search engine crawlers.
+* **Critical EOL Engines:** Identified active systems running End-of-Life **PHP 5.6.40** (CVSS 9.8 - RCE) and legacy **OpenSSH 7.4 / nginx 1.9.9** deployments.
+* **Exposed Management Interfaces:** Discovered unauthenticated administrative panels, subdomains (`panel`, `cpanel`, `mysql`), and sensitive API bridge endpoints.
+* **Email Infrastructure Risks:** Plain-text SMTP communication lacking TLS encryption and absence of enforced **DMARC policies** (`reject`/`quarantine`), posing domain spoofing risks.
+* **Information Disclosure:** Unprotected administrative decisions and personal data (signatures/names) indexed via misconfigured search engine crawlers.
 
 ---
 
 ## 🛠️ Reconnaissance Methodology & Tooling
-
 The intelligence lifecycle incorporated OSINT cross-referencing across multi-source intelligence platforms:
 
 | Category | Tools / Services Used |
@@ -32,31 +29,27 @@ The intelligence lifecycle incorporated OSINT cross-referencing across multi-sou
 
 ---
 
-## 📊 Master Risk Matrix (Anonymized)
+## 📊 Master Risk Matrix
 
 | Severity | Asset / Target | Vulnerability / Finding | CVSS v3 |
 | :---: | :--- | :--- | :---: |
-| 🔴 **CRITICAL** | Web Server (Target A) | PHP 5.6.x EOL — Remote Code Execution class | **9.8** |
-| 🔴 **CRITICAL** | Municipal Web Portal (Target B) | OpenSSH 7.x PKCS#11 RCE | **9.8** |
-| 🔴 **CRITICAL** | Municipal Web Portal (Target B) | Legacy nginx 1.9.x Use-After-Free | **9.8** |
-| 🔴 **CRITICAL** | Mail Infrastructure (Target C) | Exposed critical management subdomains (admin/DB panels) | N/A |
-| 🟠 **HIGH** | Mail Server (Target C) | Unencrypted SMTP (Missing TLS) & Non-enforced DMARC | N/A |
-| 🟡 **MEDIUM** | API Server (Target D) | Wildcard CORS Header (`Access-Control-Allow-Origin: *`) | N/A |
-| 🟡 **MEDIUM** | Main Domain (Target E) | Missing Security Headers (`Permissions-Policy`, `Referrer-Policy`) | N/A |
-
-*Note: Specific IP addresses, domain names, and the identity of the assessed municipality have been withheld from this public version. Full technical detail was documented separately for coursework evaluation purposes only.*
+| 🔴 **CRITICAL** | Web Server (`212.174.5.157`) | PHP 5.6.40 EOL (CVE-2019-9023, CVE-2019-9020) | **9.8** |
+| 🔴 **CRITICAL** | e-Belediye (`195.175.104.206`) | OpenSSH 7.4 PKCS#11 RCE (CVE-2023-38408) | **9.8** |
+| 🔴 **CRITICAL** | e-Belediye (`195.175.104.206`) | Legacy nginx 1.9.9 Use-After-Free (CVE-2016-0746) | **9.8** |
+| 🔴 **CRITICAL** | Mail Subdomains (`88.255.13.83`) | Exposed critical subdomains (`panel`, `mysql`, `cpanel`) | N/A |
+| 🟠 **HIGH** | Mail Server (`88.255.13.83`) | Unencrypted SMTP (Missing TLS) & Non-enforced DMARC | N/A |
+| 🟡 **MEDIUM** | API Server (`212.174.5.153`) | Wildcard CORS Header (`Access-Control-Allow-Origin: *`) | N/A |
+| 🟡 **MEDIUM** | Main Domain (`altieylul.bel.tr`) | Missing Security Headers (`Permissions-Policy`, `Referrer-Policy`) | N/A |
 
 ---
 
 ## 💡 Strategic Improvement Roadmap
-
 1. **Patch & Modernize:** Upgrade legacy engines (PHP to 8.2+, modern OpenSSH, patched nginx).
-2. **Access Control (Zero-Trust):** Restrict management panels and SSH ports behind corporate VPN/IP whitelisting.
+2. **Access Control (Zero-Trust):** Restrict management panels and SSH ports behind corporate VPN/IP Whitelisting.
 3. **Email Protocol Hardening:** Enforce strict DMARC/DKIM/SPF validation and mandate TLS across all mail transfer agents.
 4. **Data Minimization:** Implement `robots.txt` disallow policies and redact sensitive data from public document directories.
 
 ---
 
-## 📄 About This Repository
-
-This repository presents an anonymized summary of a passive OSINT and attack-surface assessment completed as part of a university cybersecurity coursework project. Identifying details of the assessed organization have been removed. The original full report, containing target-specific technical detail, was submitted for academic evaluation only and is not published here.
+## 📄 Full Report
+For the in-depth technical analysis and step-by-step breakdown across all analyzed IP addresses, view the [Full OSINT Report (PDF)](./OSINT_Full_Report.pdf).
